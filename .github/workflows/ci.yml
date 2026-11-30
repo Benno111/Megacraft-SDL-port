@@ -40,3 +40,27 @@ jobs:
 
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Stage build artifact
+        run: cmake --install build --config Release --prefix package
+
+      - name: Smoke-test and archive staged build
+        working-directory: package
+        shell: bash
+        env:
+          SDL_VIDEODRIVER: dummy
+          SDL_AUDIODRIVER: dummy
+        run: |
+          executable=./strata
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            executable=./strata.exe
+          fi
+          "$executable" --smoke-test
+          cmake -E tar czf ../megacraft-sdl.tar.gz --format=gnutar .
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: megacraft-sdl-${{ runner.os }}-${{ runner.arch }}
+          path: megacraft-sdl.tar.gz
+          if-no-files-found: error

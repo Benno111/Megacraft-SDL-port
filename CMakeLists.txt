@@ -30,12 +30,17 @@ if(TARGET SDL2::SDL2)
 else()
     target_link_libraries(strata PRIVATE SDL2::SDL2-static)
 endif()
+install(TARGETS strata RUNTIME DESTINATION .)
+install(DIRECTORY assets DESTINATION .)
+install(FILES README.md DESTINATION .)
+
 if(WIN32 AND TARGET SDL2::SDL2)
     get_target_property(sdl_type SDL2::SDL2 TYPE)
     if(sdl_type STREQUAL "SHARED_LIBRARY")
         add_custom_command(TARGET strata POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E copy_if_different
             $<TARGET_FILE:SDL2::SDL2> $<TARGET_FILE_DIR:strata>)
+        install(FILES $<TARGET_FILE:SDL2::SDL2> DESTINATION .)
     endif()
 endif()
 

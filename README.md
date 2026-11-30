@@ -6,6 +6,10 @@ Megacraft's public function reference informed the choice of systems. Strata use
 
 [Reference](https://github.com/Benno111/AppStore/blob/main/Apps/Megacraft/doku/function-reference/Megacraft-function-reference.html)
 
+## Download a build
+
+Open a successful [GitHub Actions run](https://github.com/Benno111/Megacraft-SDL-port/actions), then choose the artifact for your platform. Extract the archive inside the download and run `strata` or `strata.exe`. Keep the `assets` directory beside the executable. The Linux build targets Ubuntu and needs the SDL2 runtime package (`libsdl2-2.0-0` on Ubuntu).
+
 ## Build and run
 
 Install CMake 3.24 or newer and a C++20 toolchain, such as Visual Studio 2022, Apple Clang 15 or GCC 12. CMake uses an installed SDL2 2.0.18 or later when it finds its CMake package. Otherwise, configure downloads SDL2 2.32.10 from GitHub and verifies the archive hash. To build offline, install SDL2 ahead of time or point `FETCHCONTENT_SOURCE_DIR_SDL2` at an extracted SDL2 checkout.
