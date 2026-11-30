@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-22.04, windows-latest, macos-latest]
 
     steps:
       - name: Check out source
@@ -26,11 +26,13 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install SDL2 on Linux
+      - name: Set up baseline x86-64 Linux build
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install --yes libsdl2-dev
+          sudo apt-get install --yes libsdl2-dev qemu-user
+          echo 'CFLAGS=-march=x86-64' >> "$GITHUB_ENV"
+          echo 'CXXFLAGS=-march=x86-64' >> "$GITHUB_ENV"
 
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
@@ -43,6 +45,14 @@ jobs:
 
       - name: Stage build artifact
         run: cmake --install build --config Release --prefix package
+
+      - name: Smoke-test on an older x86-64 CPU model
+        if: runner.os == 'Linux'
+        working-directory: package
+        env:
+          SDL_VIDEODRIVER: dummy
+          SDL_AUDIODRIVER: dummy
+        run: qemu-x86_64 -cpu qemu64 ./strata --smoke-test
 
       - name: Smoke-test and archive staged build
         working-directory: package

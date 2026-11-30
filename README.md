@@ -8,7 +8,7 @@ Megacraft's public function reference informed the choice of systems. Strata use
 
 ## Download a build
 
-Open a successful [GitHub Actions run](https://github.com/Benno111/Megacraft-SDL-port/actions), then choose the artifact for your platform. Extract the archive inside the download and run `strata` or `strata.exe`. Keep the `assets` directory beside the executable. The Linux build targets Ubuntu and needs the SDL2 runtime package (`libsdl2-2.0-0` on Ubuntu).
+Open a successful [GitHub Actions run](https://github.com/Benno111/Megacraft-SDL-port/actions), then choose the artifact for your platform. Extract the archive inside the download and run `strata` or `strata.exe`. Keep the `assets` directory beside the executable. The Linux build targets baseline x86-64 and is built on Ubuntu 22.04. It needs glibc 2.35 or newer and the SDL2 runtime package (`libsdl2-2.0-0` on Ubuntu).
 
 ## Build and run
 
